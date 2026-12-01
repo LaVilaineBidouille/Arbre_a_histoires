@@ -38,7 +38,7 @@ void setup() {                                                           // Debu
 }
 
 void loop() {                                                            // Debut de la fonction LOOP - les instructions s'executent tant que l'Arduino est allumé
-  int nDevices = 0;
+  int nDevices = 0;                                                      // au départ on met le nombre des module trouvés à 0
 
   Serial.println("Scanning...");
 
@@ -46,7 +46,7 @@ void loop() {                                                            // Debu
     // The i2c_scanner uses the return value of
     // the Wire.endTransmission to see if
     // a device did acknowledge to the address.
-    Wire.beginTransmission(address);                                      // on établit une connexion I2C 
+    Wire.beginTransmission(address);                                      // on établit une connexion I2C   
     byte error = Wire.endTransmission();                                  // on ferme la connexion et on note la réponse dans la variable "error"
 
     if (error == 0) {                                                     // si error = 0 cela indique un echange sans erreur avec un module i2c
