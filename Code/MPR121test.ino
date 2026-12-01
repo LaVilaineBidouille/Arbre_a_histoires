@@ -15,20 +15,16 @@ Written by Limor Fried/Ladyada for Adafruit Industries.
 BSD license, all text above must be included in any redistribution
 **********************************************************/
 
-#include <Wire.h>
-#include "Adafruit_MPR121.h"
+#include <Wire.h>                                                            // on charge la librairie i2c
+#include "Adafruit_MPR121.h"                                                 // on charge la librairie MPR121
 
-#ifndef _BV
-#define _BV(bit) (1 << (bit))
-#endif
 
-// You can have up to 4 on one i2c bus but one is enough for testing!
-Adafruit_MPR121 cap = Adafruit_MPR121();
+Adafruit_MPR121 cap = Adafruit_MPR121();                                      // on initialise la librairie sous le nom "cap"            
 
 // Keeps track of the last pins touched
 // so we know when buttons are 'released'
-uint16_t lasttouched = 0;
-uint16_t currtouched = 0;
+uint16_t lasttouched = 0;                                                     // on declare un variable pour l'etat des touches au loop précédent     
+uint16_t currtouched = 0;                                                     // on declare un variable  pour l'état des touches au loop actuel
 
 void setup() {
   Serial.begin(9600);
@@ -41,7 +37,7 @@ void setup() {
 
   // Default address is 0x5A, if tied to 3.3V its 0x5B
   // If tied to SDA its 0x5C and if SCL then 0x5D
-  if (!cap.begin(0x5A)) {
+  if (!cap.begin(0x5A)) {                                                      // pas de réponse à l'adresse 5A hex : Vérifier le cablage !
     Serial.println("MPR121 not found, check wiring?");
     while (1);
   }
@@ -50,45 +46,17 @@ void setup() {
   // This is generally recommended since it seems to work well for most setups.
   // Can remove if wanting to manually configure touch channels (CDC and CDT).
   Serial.println("Running auto configuration.");
-  cap.setAutoconfig(true);
+  cap.setAutoconfig(true);                                                      // on lance un auto calibrage des touches
 
   Serial.println("Initialization complete.");
 }
 
 void loop() {
   // Get the currently touched pads
-  currtouched = cap.touched();
+  currtouched = cap.touched();                                                  // on interroge le module pour connaitre la valeur globale des touches en contact 
+                                                                                // et on place cette valeur dans la variable currtouched
 
-  for (uint8_t i=0; i<12; i++) {
-    // it if *is* touched and *wasnt* touched before, alert!
-    if ((currtouched & _BV(i)) && !(lasttouched & _BV(i)) ) {
-      Serial.print(i); Serial.println(" touched");
-    }
-    // if it *was* touched and now *isnt*, alert!
-    if (!(currtouched & _BV(i)) && (lasttouched & _BV(i)) ) {
-      Serial.print(i); Serial.println(" released");
-    }
-  }
-
-  // reset our state
-  lasttouched = currtouched;
-
-  // comment out this line for detailed data from the sensor!
-  return;
-
-  // debugging info, what
-  Serial.print("\t\t\t\t\t\t\t\t\t\t\t\t\t 0x"); Serial.println(cap.touched(), HEX);
-  Serial.print("Filt: ");
-  for (uint8_t i=0; i<12; i++) {
-    Serial.print(cap.filteredData(i)); Serial.print("\t");
-  }
-  Serial.println();
-  Serial.print("Base: ");
-  for (uint8_t i=0; i<12; i++) {
-    Serial.print(cap.baselineData(i)); Serial.print("\t");
-  }
-  Serial.println();
-
-  // put a delay so it isn't overwhelming
+  Serial.println(currtouched);                                                  // on imprime cette valeur dans le Serial Monitor    
+  
   delay(100);
 }
