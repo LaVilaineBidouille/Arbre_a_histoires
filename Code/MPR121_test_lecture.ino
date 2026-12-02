@@ -67,6 +67,8 @@ void loop() {
                                                                                 // si plusieurs touches sont activées alors les valeurs s'additionnent
 
   Serial.println(currtouched);                                                  // on imprime cette valeur dans le Serial Monitor    
+
+  lasttouched=currtouched;                                                      // on stocke cette valeur dans la variable lasttouched
   
   delay(100);
 }
