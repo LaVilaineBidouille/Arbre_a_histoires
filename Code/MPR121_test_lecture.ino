@@ -55,6 +55,16 @@ void loop() {
   // Get the currently touched pads
   currtouched = cap.touched();                                                  // on interroge le module pour connaitre la valeur globale des touches en contact 
                                                                                 // et on place cette valeur dans la variable currtouched
+                                                                                // l'entrée 0 du module à pour valeur 1
+                                                                                // l'entrée 1 du module à pour valeur 2
+                                                                                // l'entrée 2 du module à pour valeur 4
+                                                                                // l'entrée 3 du module à pour valeur 8
+                                                                                //    .... 
+                                                                                // l'entrée 9 du module à pour valeur 512
+                                                                                // l'entrée 10 du module à pour valeur 1024
+                                                                                // l'entrée 11 du module à pour valeur 2048
+  
+                                                                                // si plusieurs touches sont activées alors les valeurs s'additionnent
 
   Serial.println(currtouched);                                                  // on imprime cette valeur dans le Serial Monitor    
   
