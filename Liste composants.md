@@ -5,4 +5,4 @@
 
 <b>DFPlayer        : </b>  https://idehack.com/dfplayer-mp3-tf-16p-et-arduino/
 
-&emsp;&emsp;&emsp; &emsp;&emsp;&emsp; &emsp;&emsp;   https://dfimg.dfrobot.com/wiki/20532/DFR0299_mp3-player-module_datasheet_V1.0.pdf
+                           https://dfimg.dfrobot.com/wiki/20532/DFR0299_mp3-player-module_datasheet_V1.0.pdf
