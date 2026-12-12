@@ -2,8 +2,8 @@
 // le programme lance la lecture d'un fichier mp3 à la fin du setup
 
 #include "DFRobotDFPlayerMini.h"                                     // on charge la librairie DFPlayer
-#include <SoftwareSerial.h>                                          // On charge la librairie SoftSerial - on souhaite ajouter un port série supplémantaire
-SoftwareSerial softSerial(/*rx =*/4, /*tx =*/5);                     // declaration nouveau port serie sur les broches 4 et 5
+#include <SoftwareSerial.h>                                          // On charge la librairie SoftSerial - on souhaite ajouter un port série supplémentaire
+SoftwareSerial softSerial(/*rx =*/4, /*tx =*/5);                     // declaration d'un nouveau port serie sur les broches 4 et 5
 
 
 
