@@ -1,4 +1,4 @@
-// code à utiliser pour Schéma minimum DFPLAYER et Arduino_bb.jpg
+// code à utiliser avec Schéma minimum DFPLAYER et Arduino_bb.jpg
 // le programme lance la lecture d'un fichier mp3 à la fin du setup
 
 #include "DFRobotDFPlayerMini.h"                                     // on charge la librairie DFPlayer
