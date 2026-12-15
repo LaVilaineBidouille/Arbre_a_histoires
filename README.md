@@ -5,4 +5,9 @@ Pour sa ré-ouverture après la période de travaux, la médiathèque de Allaire
 Capteur et Arduino seront ceux utilisés à l'époque, un DFPLayer sera ajouté pour jouer les pistes MP3.
 Le tout sera intégré à un boitier.
 
+01/12 : introduction bus I2C et connexion programmation utilisation PMR121
 
+08/12 : Rappel connexion MPR121 sur bus I2C et connexion et programmation utilisation DFPLAYER
+
+15/12 : réunion des programmes MPR121 et DFPLAYER.
+        
