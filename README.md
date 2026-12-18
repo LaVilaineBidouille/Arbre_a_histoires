@@ -9,6 +9,9 @@ Le tout sera intégré à un boîtier.
 
 08/12 : Rappel connexion MPR121 sur bus I2C et connexion et programmation utilisation DFPLAYER
 
+https://github.com/LaVilaineBidouille/Arbre_a_histoires/blob/main/Connexion/Sch%C3%A9ma%20minimum%20DFPLAYER%20et%20Arduino_bb.jpg
+
+
 15/12 : réunion des programmes MPR121 et DFPLAYER.
         
 16/12 : rencontre avec Brigitte. L'arbre à histoires pourrait idéalement être livré le 16 janvier 2027. Il reste peu de temps .....
